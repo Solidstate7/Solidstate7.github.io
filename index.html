@@ -69,20 +69,21 @@
         <div class="feature-head">
           <div>
             <h3 id="organism-title">Organism</h3>
-            <p class="feature-tag">Open-source Claude Code plugin, v0.1.2</p>
+            <p class="feature-tag">Open-source Claude Code plugin, v0.5.0</p>
           </div>
           <p class="date">Since Jun 2026</p>
         </div>
         <p class="feature-lede">It records why agent-written code changed, and links each decision to the commits that carry it out.</p>
         <dl class="stats">
-          <div><dt>Test assertions</dt><dd>1,078</dd></div>
+          <div><dt>Test files</dt><dd>28</dd></div>
           <div><dt>CI</dt><dd>macOS and Linux</dd></div>
           <div><dt>Licence</dt><dd>MIT</dd></div>
         </dl>
         <ul class="points">
           <li>Saves every AI coding session as a markdown note, with secrets redacted before anything is written.</li>
           <li>Writes decision records, links them both ways to the commits that carry them out through git notes, and leaves a brief for the next session.</li>
-          <li>Its publish guard reads what a push or deploy actually sends, from unpushed commits to a deploy’s folder, and blocks it when a private term is inside.</li>
+          <li>Its publish guard checks what a push, a deploy or a mail through a connector would send, and blocks it when a private term is inside.</li>
+          <li>Runs several agent sessions at once, one per repo. It starts each session, stops it after a harvest, and logs both.</li>
           <li>Written in Python (standard library only), bash and Node, and wired into Claude Code through hooks, skills and a plugin manifest.</li>
         </ul>
         <div class="install">
@@ -108,13 +109,13 @@ claude plugin install organism@organism</code></pre>
           <div>
             <p class="feature-lede">A live learning app that I built and run alone, with its decisions recorded through Organism.</p>
             <dl class="stats">
-              <div><dt>Decision records</dt><dd>109</dd></div>
-              <div><dt>Commits linked to a decision</dt><dd>218</dd></div>
+              <div><dt>Decision records</dt><dd>118</dd></div>
+              <div><dt>Commits linked to a decision</dt><dd>249</dd></div>
               <div><dt>Pre-generated audio clips</dt><dd>38,000+</dd></div>
             </dl>
             <ul class="points">
               <li>The tutor chat runs on Claude Sonnet with Gemini as a fallback, next to roleplays, grammar drills and speaking courses in German and English.</li>
-              <li>The audio clips sit on Cloudflare R2, text-to-speech is routed across three providers by latency and cost, and every user has an API cost cap.</li>
+              <li>The audio clips sit on Cloudflare R2, text-to-speech is routed across three providers by latency and price, and every user has a cap on API costs.</li>
               <li>Card billing through Paddle and crypto payments through NOWPayments work with a paywall, usage limits and refunds. Sales are paused while it runs as a portfolio demo.</li>
             </ul>
             <p class="stack">React, NestJS, PostgreSQL (Neon), Vercel and Cloudflare R2</p>
@@ -142,7 +143,7 @@ claude plugin install organism@organism</code></pre>
           <p>Organism saves each Claude Code session as a markdown note and redacts secrets first.</p>
         </li>
         <li>
-          <p class="flow-step">/handoff</p>
+          <p class="flow-step">/harvest</p>
           <p>At the end, it writes a decision record for what was decided, and a brief that opens the next session.</p>
         </li>
         <li>
@@ -151,7 +152,7 @@ claude plugin install organism@organism</code></pre>
         </li>
       </ol>
       <div class="prose">
-        <p>Purrfluent is built this way, with 109 decision records and 218 commits that link back to the decision behind them. I make the longer argument in the essay <a href="https://medium.com/@vanitasium/semantic-sovereignty-your-agent-writes-the-code-who-keeps-the-reasons-671fa8785adc"><cite>Semantic Sovereignty</cite></a>.</p>
+        <p>Purrfluent is built this way, with 118 decision records and 249 commits that link back to the decision behind them. I make the longer argument in the essay <a href="https://medium.com/@vanitasium/semantic-sovereignty-your-agent-writes-the-code-who-keeps-the-reasons-671fa8785adc"><cite>Semantic Sovereignty</cite></a>.</p>
       </div>
     </section>
 
@@ -197,7 +198,7 @@ claude plugin install organism@organism</code></pre>
           <h3 id="devup-title">DevUp</h3>
           <p class="card-tag">Real-time developer chat and board, team leader of 3 for 3 weeks</p>
           <ul class="points">
-            <li>Implemented the real-time chat with Socket.io on both client and server and kept its logs in SQLite, in an MVC app with JWT authentication on Node.js and Express.</li>
+            <li>Implemented the real-time chat with Socket.io on both client and server, and kept its logs in SQLite. The app follows MVC on Node.js and Express, with JWT authentication.</li>
           </ul>
           <ul class="links"><li><a href="https://github.com/KGA-Town-Bus/Project_DevUp">Repository</a></li></ul>
         </article>
@@ -213,7 +214,7 @@ claude plugin install organism@organism</code></pre>
         <div><dt>Web</dt><dd>React, React Router, TanStack Query, Node.js, NestJS, Express, FastAPI, REST APIs, JWT</dd></div>
         <div><dt>Data</dt><dd>PostgreSQL (Neon), SQLite and libSQL, Drizzle ORM, TypeORM</dd></div>
         <div><dt>AI</dt><dd>Claude API, Claude Agent SDK, Gemini, OpenAI, text-to-speech, speech-to-text, Claude Code plugins</dd></div>
-        <div><dt>Cloud &amp; DevOps</dt><dd>Vercel, Cloudflare R2, AWS (EC2, RDS, S3), GitHub Actions CI, Linux, launchd and cron</dd></div>
+        <div><dt>Cloud and DevOps</dt><dd>Vercel, Cloudflare R2, AWS (EC2, RDS, S3), GitHub Actions CI, Linux, launchd and cron</dd></div>
         <div><dt>Practices</dt><dd>Architecture decision records, testing (Jest, pytest), payments (Paddle, NOWPayments)</dd></div>
       </dl>
     </section>
@@ -270,6 +271,10 @@ claude plugin install organism@organism</code></pre>
         <div class="section-head">
           <h2>Writing</h2>
         </div>
+        <a class="essay" href="https://medium.com/@vanitasium/the-automator-and-the-automated-39a3e51a8808">
+          <span class="essay-meta">Medium, December 2026</span>
+          <span class="essay-title">The Automator and the Automated</span>
+        </a>
         <a class="essay" href="https://medium.com/@vanitasium/semantic-sovereignty-your-agent-writes-the-code-who-keeps-the-reasons-671fa8785adc">
           <span class="essay-meta">Medium, October 2026, free to read</span>
           <span class="essay-title">Semantic Sovereignty: Your Agent Writes the Code. Who Keeps the Reasons?</span>
